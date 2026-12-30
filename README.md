@@ -2,7 +2,7 @@
 
 A blue-and-white, mobile-first, offline-friendly daily wellness journal. This open-source edition focuses on meal notes, hydration and everyday movement.
 
-> **Health & age-safety note:** Daily Go intentionally does not calculate calorie targets, BMI, BMR, TDEE, macro targets, weight-loss plans or weight progress. It is a general journaling tool, not medical advice.
+> **Health note:** Daily Go Calculator estimates BMI, BMR, TDEE and daily calorie needs for adults (18+) using the Mifflin–St Jeor equation. Estimates are general information, not medical advice.
 
 ## Features
 - No account, login, server database or analytics
