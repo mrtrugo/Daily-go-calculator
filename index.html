@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="A private, offline-friendly daily food, hydration and activity journal.">
+  <meta name="theme-color" content="#1769e0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'">
+  <title>Daily Go — Wellness Journal</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="assets/flame.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Daily Go home"><img src="assets/flame.svg" alt="" width="42" height="42"><span>Daily Go</span></a>
+    <span class="privacy"><span class="dot"></span> Your data stays on this device</span>
+  </header>
+  <main class="container">
+    <section class="hero">
+      <div><p class="eyebrow">YOUR EVERYDAY WELLNESS SPACE</p><h1>Make today count.</h1><p class="muted">A simple place to keep track of meals, water and movement.</p></div>
+      <div class="date-chip" id="todayLabel"></div>
+    </section>
+    <nav class="tabs" aria-label="Main navigation">
+      <button class="tab active" data-view="dashboard">Overview</button>
+      <button class="tab" data-view="food">Food journal</button>
+      <button class="tab" data-view="progress">History</button>
+      <button class="tab" data-view="settings">Settings</button>
+    </nav>
+    <section id="dashboard" class="view">
+      <div class="section-heading"><div><p class="eyebrow">TODAY</p><h2>Your daily snapshot</h2></div><span class="pill" id="todayDate"></span></div>
+      <div class="grid two">
+        <article class="card water-card">
+          <div class="card-title"><div><p class="eyebrow">HYDRATION</p><h3>Water check-in</h3></div><span class="icon-bubble">💧</span></div>
+          <div class="water-number"><strong id="waterCount">0</strong><span>glasses logged</span></div>
+          <div class="progress-track"><div id="waterBar" class="progress-fill"></div></div>
+          <div class="row-between"><span class="muted small">Daily reminder goal: 8 glasses</span><button id="addWater" class="primary small-btn">+ Add a glass</button></div>
+          <p class="small muted">Adjust your hydration to your needs, activity and environment.</p>
+        </article>
+        <article class="card">
+          <div class="card-title"><div><p class="eyebrow">MOVEMENT</p><h3>Activity notes</h3></div><span class="icon-bubble">🚶</span></div>
+          <p class="large-stat" id="activityCount">0</p><p class="muted">activities recorded today</p>
+          <form id="activityForm" class="inline-form"><label class="sr-only" for="activityName">Activity</label><input id="activityName" maxlength="60" placeholder="e.g. Walk, dance, cycle" required><button class="primary small-btn">Add</button></form>
+          <ul id="activityList" class="compact-list"></ul>
+        </article>
+      </div>
+      <article class="card">
+        <div class="card-title"><div><p class="eyebrow">MEALS</p><h3>Today's food journal</h3></div><button class="text-button" data-go="food">Open journal →</button></div>
+        <div id="mealSummary" class="meal-summary"></div>
+      </article>
+      <p class="disclaimer">Daily Go is a general journaling tool, not a medical service. It does not set calorie, weight or body-composition targets.</p>
+    </section>
+    <section id="food" class="view hidden">
+      <div class="section-heading"><div><p class="eyebrow">FOOD JOURNAL</p><h2>Record what you enjoyed</h2></div></div>
+      <div class="card">
+        <label for="foodSearch">Search Indian foods</label>
+        <input id="foodSearch" type="search" placeholder="Search dosa, dal, idli…" autocomplete="off">
+        <div id="foodResults" class="food-results" aria-live="polite"></div>
+        <div class="pager"><button id="prevPage" class="secondary small-btn">Previous</button><span id="pageLabel" class="muted small"></span><button id="nextPage" class="secondary small-btn">Next</button></div>
+      </div>
+      <div class="grid two">
+        <article class="card">
+          <p class="eyebrow">CUSTOM ENTRY</p><h3>Add a food note</h3>
+          <form id="customFoodForm" class="stack-form">
+            <label>Food name<input id="customName" maxlength="70" required placeholder="Food or drink"></label>
+            <label>Meal<select id="customMeal"><option>Breakfast</option><option>Lunch</option><option>Dinner</option><option>Snacks</option></select></label>
+            <label>Notes (optional)<input id="customNote" maxlength="120" placeholder="Serving or preparation notes"></label>
+            <button class="primary">Save food note</button>
+          </form>
+        </article>
+        <article class="card"><p class="eyebrow">TODAY'S ENTRIES</p><h3>Meal timeline</h3><div id="mealEntries"></div></article>
+      </div>
+    </section>
+    <section id="progress" class="view hidden">
+      <div class="section-heading"><div><p class="eyebrow">RECENT ACTIVITY</p><h2>Your 14-day journal</h2></div></div>
+      <div class="grid two">
+        <article class="card"><p class="eyebrow">HYDRATION</p><h3>Glasses by day</h3><div id="waterHistory" class="history-list"></div></article>
+        <article class="card"><p class="eyebrow">MEALS & MOVEMENT</p><h3>Daily check-ins</h3><div id="journalHistory" class="history-list"></div></article>
+      </div>
+      <p class="muted small">History is a simple record of your check-ins, not a health assessment or performance score.</p>
+    </section>
+    <section id="settings" class="view hidden">
+      <div class="section-heading"><div><p class="eyebrow">PREFERENCES & DATA</p><h2>Settings</h2></div></div>
+      <div class="grid two">
+        <article class="card"><p class="eyebrow">BACKUP</p><h3>Your data, your control</h3><p class="muted">Export a local JSON backup or restore a previous backup.</p><div class="button-row"><button id="exportBtn" class="primary">Export backup</button><label class="secondary file-label">Import backup<input id="importFile" type="file" accept="application/json,.json" hidden></label></div><p id="backupStatus" class="small" role="status"></p></article>
+        <article class="card danger-card"><p class="eyebrow">RESET</p><h3>Clear local data</h3><p class="muted">This permanently clears Daily Go journal entries stored in this browser.</p><button id="resetBtn" class="danger">Reset all data</button></article>
+      </div>
+      <article class="card"><p class="eyebrow">PRIVACY</p><h3>Local by design</h3><p>Daily Go has no account, server database, analytics or external API. Journal entries are stored in this browser's local storage. Anyone with access to this browser profile may be able to view them. Do not enter sensitive medical information.</p></article>
+    </section>
+  </main>
+  <footer>Daily Go Calculator <span>•</span> Open source • Made for mindful daily journaling</footer>
+  <dialog id="termsDialog" class="terms-dialog">
+    <form method="dialog" id="termsForm">
+      <div class="dialog-logo"><img src="assets/flame.svg" alt="" width="48" height="48"><span>Daily Go</span></div>
+      <p class="eyebrow">BEFORE YOU BEGIN</p><h2>Terms &amp; important information</h2>
+      <div class="terms-copy">
+        <p><strong>Use of the app:</strong> Daily Go is a personal journaling tool for recording meals, hydration and everyday movement. Use it voluntarily and keep entries accurate.</p>
+        <p><strong>Local storage:</strong> Your entries are saved in this browser on this device. There is no account or server database. Clearing browser data may erase your entries. Export a backup if you want to keep a copy.</p>
+        <p><strong>Health disclaimer:</strong> Daily Go does not provide medical advice, diagnosis or treatment. It does not calculate calorie targets or recommend weight changes. For personal nutrition or health guidance, speak with a qualified healthcare professional and a trusted adult.</p>
+        <p><strong>Limitations:</strong> Browser storage is not encrypted by this app. Avoid entering sensitive or confidential information.</p>
+      </div>
+      <label class="agree"><input id="agreeTerms" type="checkbox"> I have read and agree to these terms.</label>
+      <button id="acceptTerms" class="primary full" disabled>Continue to Daily Go</button>
+    </form>
+  </dialog>
+</body>
+</html>
