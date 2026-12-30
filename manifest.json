@@ -1,0 +1,16 @@
+{
+  "name": "Daily Go \u2014 Wellness Journal",
+  "short_name": "Daily Go",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f4f8ff",
+  "theme_color": "#1769e0",
+  "icons": [
+    {
+      "src": "assets/flame.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
